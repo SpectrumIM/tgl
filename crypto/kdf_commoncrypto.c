@@ -17,10 +17,10 @@
 */
 
 #include "config.h"
+#include "tools.h"
 
 #ifdef TGL_USE_COMMONCRYPTO
 
-#include <assert.h>
 #include <limits.h>
 #include <stdint.h>
 #include <CommonCrypto/CommonCryptoError.h>
@@ -32,8 +32,8 @@ void TGLC_pbkdf2_hmac_sha512 (const unsigned char *password, size_t password_len
                               const unsigned char *salt, size_t salt_len,
                               unsigned long iterations,
                               unsigned char *out, size_t out_len) {
-  assert (iterations <= UINT_MAX);
-  assert (CCKeyDerivationPBKDF (kCCPBKDF2, (const char *) password, password_len,
+  ensure (iterations <= UINT_MAX);
+  ensure (CCKeyDerivationPBKDF (kCCPBKDF2, (const char *) password, password_len,
                                 (const uint8_t *) salt, salt_len,
                                 kCCPRFHmacAlgSHA512, (uint) iterations,
                                 out, out_len) == kCCSuccess);

@@ -21,13 +21,12 @@
 #ifndef CRYPTO_META_H_
 #define CRYPTO_META_H_
 
-#include <assert.h>
+#include "tools.h"
 
 /* All this wrapping/unwrapping solves a fundamental problem:
  * - The libtgl implementation wants access to the TGLC_* types.
  * - The libtgl implementation should not see any other definitions from any
- *   external crypto library (to make sure no symbol slips "through" during the
- *   OpenSSL-to-gcrypt transition).
+ *   external crypto library, so backend symbols cannot leak into libtgl.
  * - Most TGLC_* types (3 out of 4 types) are exclusively used as pointers
  *   throughout the libtgl source, in a way to allow for incomplete types.
  * - The CORE type (e.g. BIGNUM from <openssl/bn.h>) may be incomplete,
@@ -47,9 +46,9 @@
  */
 #define TGLC_WRAPPER_ASSOC(NAME,CORE)                                          \
   static TGLC_ ## NAME *wrap_ ## NAME (const CORE *p)                          \
-                              __attribute__ ((unused));                        \
+                              TGL_UNUSED;                                         \
   static CORE *unwrap_ ## NAME (const TGLC_ ## NAME *p)                        \
-                              __attribute__ ((unused));                        \
+                              TGL_UNUSED;                                         \
   static CORE *unwrap_ ## NAME (const TGLC_ ## NAME *p) {                      \
     return (CORE *)p;                                                          \
   }                                                                            \

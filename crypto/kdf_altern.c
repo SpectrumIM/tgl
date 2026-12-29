@@ -17,10 +17,10 @@
 */
 
 #include "config.h"
+#include "tools.h"
 
 #ifdef TGL_AVOID_OPENSSL
 
-#include <assert.h>
 #include <gcrypt.h>
 
 #include "kdf.h"
@@ -29,7 +29,7 @@ void TGLC_pbkdf2_hmac_sha512 (const unsigned char *password, size_t password_len
                               const unsigned char *salt, size_t salt_len,
                               unsigned long iterations,
                               unsigned char *out, size_t out_len) {
-  assert (gcry_kdf_derive (password, password_len, GCRY_KDF_PBKDF2, GCRY_MD_SHA512,
+  ensure (gcry_kdf_derive (password, password_len, GCRY_KDF_PBKDF2, GCRY_MD_SHA512,
                            salt, salt_len, iterations, out_len, out) == 0);
 }
 
